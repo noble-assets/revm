@@ -268,7 +268,7 @@ impl<ENTRY: JournalEntryTr> JournalInner<ENTRY> {
     /// [EIP-7708](https://eips.ethereum.org/EIPS/eip-7708)
     #[inline]
     pub fn eip7708_emit_selfdestruct_remaining_balance_logs(&mut self) {
-        if !self.cfg.spec.is_enabled_in(AMSTERDAM)
+        if !self.cfg.spec.is_enabled_in(OSAKA)
             || self.cfg.eip7708_disabled
             || self.cfg.eip7708_delayed_burn_disabled
         {
@@ -1081,14 +1081,13 @@ impl<ENTRY: JournalEntryTr> JournalInner<ENTRY> {
     /// Creates and pushes an EIP-7708 ETH transfer log.
     ///
     /// This emits a LOG3 with the Transfer event signature, matching ERC-20 transfer events.
-    /// Only emitted if EIP-7708 is enabled (Amsterdam and later) and balance is non-zero.
+    /// Only emitted if EIP-7708 is enabled (Osaka and later for Noble) and balance is non-zero.
     ///
     /// [EIP-7708](https://eips.ethereum.org/EIPS/eip-7708)
     #[inline]
     pub fn eip7708_transfer_log(&mut self, from: Address, to: Address, balance: U256) {
         // Only emit log if EIP-7708 is enabled and balance is non-zero
-        if !self.cfg.spec.is_enabled_in(AMSTERDAM) || self.cfg.eip7708_disabled || balance.is_zero()
-        {
+        if !self.cfg.spec.is_enabled_in(OSAKA) || self.cfg.eip7708_disabled || balance.is_zero() {
             return;
         }
 
@@ -1113,14 +1112,13 @@ impl<ENTRY: JournalEntryTr> JournalInner<ENTRY> {
     /// Creates and pushes an EIP-7708 selfdestruct-to-self log.
     ///
     /// This emits a LOG2 when a contract self-destructs to itself.
-    /// Only emitted if EIP-7708 is enabled (Amsterdam and later) and balance is non-zero.
+    /// Only emitted if EIP-7708 is enabled (Osaka and later for Noble) and balance is non-zero.
     ///
     /// [EIP-7708](https://eips.ethereum.org/EIPS/eip-7708)
     #[inline]
     pub fn eip7708_selfdestruct_to_self_log(&mut self, address: Address, balance: U256) {
         // Only emit log if EIP-7708 is enabled and balance is non-zero
-        if !self.cfg.spec.is_enabled_in(AMSTERDAM) || self.cfg.eip7708_disabled || balance.is_zero()
-        {
+        if !self.cfg.spec.is_enabled_in(OSAKA) || self.cfg.eip7708_disabled || balance.is_zero() {
             return;
         }
 
